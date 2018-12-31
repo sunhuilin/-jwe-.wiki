@@ -35,6 +35,32 @@ https://github.com/HKUST-KnowComp/JWE/blob/master/src/jwe.c
 联合学习单词嵌入模型（JWE它结合了汉字，字符，子字符组件信息。这个模型基于CBOW。
 下文将会介绍。
 JWE 使用上下文词向量的平均值、上下文字符向量的平均值和上下文子字符行为向量的平均值来预测目标词。并使用这三个预测损失函数的总和作为目标函数
+## 基于模型CBOW
+在word2vec 中主要有两个模型，cbow模型 和skip-gram模型
+CBOW模型和skip-gram模型互为镜像。
+前向传播
+这里输入层是由one-hot编码的输入上下文{x1x1,…,xCxC}组成，
+其中窗口大小为C，词汇表大小为V。隐藏层是N维的向量。
+最后输出层是也被one-hot编码的输出单词yy。
+被one-hot编码的输入向量通过一个V×NV×N维的权重矩阵WW连接到隐藏层；
+隐藏层通过一个N×VN×V的权重矩阵W′W′连接到输出层。 
+
+通过BP（反向传播）算法及随机梯度下降来学习权重
+在学习权重矩阵W与W′过程中，我们可以给这些权重赋一个随机值来初始化。
+然后按序训练样本，逐个观察输出与真实值之间的误差，并计算这些误差的
+梯度。
+并在梯度方向纠正权重矩阵。
+[CBOW模型的讲解较为详细的网站](https://blog.csdn.net/u010665216/article/details/78724856)
+## JWE模型
+提出了一个联合（ Chinese words, characters, and subcharacter components）
+学习word embedding的模型，称之为JWE模型，
+JWE模型也是基于CBOW来进行的完善，模型结构如下图。
+根据下图，只是在输入端多了一些改变，w_i代表目标词；
+w_i+1，w_i-1代表上下文词；c_i-1，c_i+1代表上下文词的
+   character；
+s_i+1，s_i-1代表上下文词的subcharacter(radical)，
+s_i代表目标词的subcharacter(radical)。
+
 
 
 
